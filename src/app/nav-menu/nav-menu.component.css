@@ -1,0 +1,260 @@
+/* ================= Navbar ================= */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: rgba(236, 231, 231, 0.95);
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  font-family: 'Poppins', sans-serif;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+  padding: 5px 15px;
+}
+
+/* Flex container */
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1400px;
+  margin: 0 auto;
+  height: 50px;
+  gap: 10px;
+}
+
+/* Logo */
+.brand img {
+  width: 60px;
+  height: auto;
+}
+
+/* Center links */
+.navbar-center {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 0 auto;
+}
+
+.nav-link {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: black;
+  text-decoration: none;
+  padding: 2px 4px;
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  text-decoration: underline;
+  color: #222;
+}
+
+/* Right section */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Icons container */
+.icon-link,
+.basket-container,
+.user-dropdown {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  width: 36px;
+  position: relative;
+}
+
+/* Icons */
+.icon-link i,
+.user-dropdown i {
+  font-size: 18px;
+  color: white;
+  -webkit-text-stroke: 1.5px black;
+  text-stroke: 1.5px black;
+  transition: color 0.2s ease;
+}
+
+/* Hover effect */
+.icon-link:hover i,
+.user-dropdown:hover i {
+  color: #eee;
+  -webkit-text-stroke: 1.8px black;
+  text-stroke: 1.8px black;
+}
+
+/* Basket badge */
+.basket-container .badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: #f44336;
+  color: white;
+  font-size: 10px;
+  font-weight: bold;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* User dropdown container */
+.user-dropdown {
+  position: relative;
+  cursor: pointer;
+}
+
+/* Dropdown menu */
+.user-dropdown .dropdown-menu {
+  position: absolute;
+  top: 110%;
+  right: 0;
+  background: #fff;
+  border-radius: 8px;
+  min-width: 140px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  display: none;
+  z-index: 1001;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Show menu when active */
+.user-dropdown .dropdown-menu.show {
+  display: block;
+}
+
+/* Dropdown items common styles */
+.user-dropdown .dropdown-menu li {
+  list-style: none;
+}
+
+.user-dropdown .dropdown-menu li a,
+.user-dropdown .dropdown-menu li button {
+  display: block;
+  width: 100%;
+  padding: 10px 15px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  text-align: left;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  border-radius: 0; /* remove extra box */
+}
+
+/* Hover effect for all items */
+.user-dropdown .dropdown-menu li a:hover,
+.user-dropdown .dropdown-menu li button:hover {
+  background-color: #f0f0f0;
+  color: inherit;
+}
+
+/* Profile link (blue) */
+.user-dropdown .dropdown-menu li a {
+  color: #007bff;
+}
+
+.user-dropdown .dropdown-menu li a:hover {
+  background-color: #007bff;
+  color: #fff;
+}
+
+/* Logout button (red) */
+.user-dropdown .dropdown-menu li button {
+  color: #ff4d4d;
+}
+
+.user-dropdown .dropdown-menu li button:hover {
+  background-color: #ff4d4d;
+  color: #fff;
+}
+
+/* Connect button */
+.connect-btn {
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  border: 1px solid black;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+  user-select: none;
+  color: black;
+  background: transparent;
+  text-decoration: none;
+}
+
+.connect-btn:hover {
+  background-color: rgb(232, 125, 125);
+  color: white;
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 576px) {
+  .container {
+    flex-wrap: nowrap;
+    height: 45px;
+    padding: 5px 10px;
+  }
+
+  .navbar-center {
+    order: 2;
+    flex: 1;
+    justify-content: space-around;
+    gap: 5px;
+    margin: 0;
+    font-size: 0.7rem;
+  }
+
+  .nav-link {
+    font-size: 0.7rem;
+    text-decoration: none;
+    padding: 2px 4px;
+    transition: color 0.2s ease;
+  }
+
+  .nav-link:hover {
+    text-decoration: none;
+    color: #222;
+  }
+
+  .navbar-right {
+    order: 3;
+    gap: 6px;
+  }
+
+  .icon-link,
+  .basket-container,
+  .user-dropdown {
+    width: 32px;
+    height: 32px;
+  }
+
+  .icon-link i,
+  .user-dropdown i {
+    font-size: 16px;
+  }
+
+  .brand img {
+    width: 70px;
+    height: 65px;
+    transform: translateY(5px);
+  }
+
+  .connect-btn {
+    font-size: 0.65rem;
+    padding: 2px 6px;
+  }
+}
